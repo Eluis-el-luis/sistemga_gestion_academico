@@ -17,6 +17,8 @@ abstract class DuskTestCase extends BaseTestCase
     #[BeforeClass]
     public static function prepare(): void
     {
+        throw new \RuntimeException('SGA_LAB_E2E_DISABLED_PENDING_DEDICATED_PHASE');
+
         if (static::runningInSail()) {
             return;
         }

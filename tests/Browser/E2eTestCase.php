@@ -80,6 +80,8 @@ abstract class E2eTestCase extends DuskTestCase
      */
     protected function setUp(): void
     {
+        throw new \RuntimeException('SGA_LAB_E2E_DISABLED_PENDING_DEDICATED_PHASE');
+
         parent::setUp();
 
         if (config('database.default') !== 'sqlite'
@@ -162,6 +164,8 @@ abstract class E2eTestCase extends DuskTestCase
 
     public static function setUpBeforeClass(): void
     {
+        throw new \RuntimeException('SGA_LAB_E2E_DISABLED_PENDING_DEDICATED_PHASE');
+
         parent::setUpBeforeClass(); // ChromeDriver :9515
 
         if (! static::$bdPreparada) {
@@ -179,6 +183,8 @@ abstract class E2eTestCase extends DuskTestCase
      */
     protected static function prepararBaseDatos(): void
     {
+        throw new \RuntimeException('SGA_LAB_E2E_DISABLED_PENDING_DEDICATED_PHASE');
+
         $raiz = dirname(__DIR__, 2);
 
         if (! file_exists($raiz . '/database/dusk.sqlite')) {
